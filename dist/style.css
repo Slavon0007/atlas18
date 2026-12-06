@@ -3,3 +3,5 @@
 .source-filter{display:flex;align-items:center;justify-content:space-between;margin-top:18px;font-size:14px;color:#62735c}.source-filter select{max-width:230px;padding:8px 26px 8px 10px;border:1px solid #d5dfcc;border-radius:7px;background:#fff;color:#294939;font-size:14px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%2363755c' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center}.provenance{border-top:1px solid #dfe6d7;margin-top:16px;padding-top:12px;font-size:13px}.provenance a{display:block;color:#4f7245;padding:6px 0}.categories button,.segmented button{font-size:14px}
 
 .load-more{padding:14px;border:1px solid #c9d7bb;border-radius:9px;background:#edf3e6;color:#385735;font-size:14px}
+
+.card .card-summary{margin:10px 0 0;font-size:14px;line-height:1.55;color:#50664f}.detail-summary{font-size:16px;line-height:1.6;color:#304e38}.source-description{font-size:13px;color:#7a8775}

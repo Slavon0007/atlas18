@@ -59,6 +59,8 @@ def main():
   rows=json.loads(Path(name).read_text(encoding='utf-8'))
   if not isinstance(rows,list):raise SystemExit('Ожидается список записей: '+name)
   current=merge_records(current,rows)
+ from .descriptions import enrich
+ current=enrich(current)
  ids=[p['id'] for p in current]
  if len(ids)!=len(set(ids)):raise SystemExit('Повторяющиеся ID; каталог не изменён')
  file=ROOT/'dist/catalog.json';temporary=file.with_suffix('.tmp');temporary.write_text(json.dumps(current,ensure_ascii=False,indent=2),encoding='utf-8');temporary.replace(file)
