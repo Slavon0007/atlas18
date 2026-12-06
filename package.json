@@ -1,0 +1,10 @@
+{
+  "name": "atlas18",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check dist/app.js && node --check dist/geo.js",
+    "test": "node --test tests/geo.test.mjs"
+  }
+}

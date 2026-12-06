@@ -1,0 +1,265 @@
+[
+  {
+    "name": "JOYclub — клубы",
+    "url": "https://www.joyclub.de/swingerclubs/",
+    "note": "Публичные карточки заведений с адресами и координатами; без профилей участников.",
+    "status": "Импортировано: 102",
+    "adapter": "joy",
+    "category": "club",
+    "enabled": true,
+    "last_import": "2026-12-06"
+  },
+  {
+    "name": "JOYclub — кино",
+    "url": "https://www.joyclub.de/pornokinos/",
+    "note": "Публичный каталог кинотеатров; без авторизации.",
+    "status": "Импортировано: 76",
+    "adapter": "joy",
+    "category": "cinema",
+    "enabled": true,
+    "last_import": "2026-12-06"
+  },
+  {
+    "name": "Poppen.de",
+    "url": "https://www.poppen.de/locations",
+    "note": "Публичные списки шести категорий с пагинацией. Только данные мест; без профилей авторов и медиа.",
+    "status": "Импортировано: 461",
+    "adapter": "additional",
+    "category": "club",
+    "enabled": true,
+    "last_import": "2026-12-06"
+  },
+  {
+    "name": "Swingerglück",
+    "url": "https://swingerglueck.de/swingerclub/index.html",
+    "note": "Исправлен адрес сайта. Каталог проверен; отдельный импорт ещё не подключён.",
+    "status": "Ссылка · импорт не подключён",
+    "adapter": null,
+    "category": "club",
+    "enabled": false
+  },
+  {
+    "name": "Swing.directory",
+    "url": "https://swing.directory/de/deutschland/",
+    "note": "Публичная карта физических площадок. Статус справочника сохраняется; организаторы без площадки и записи «Vorher prüfen» исключаются.",
+    "status": "Импортировано: 233",
+    "adapter": "additional",
+    "category": "club",
+    "enabled": true,
+    "last_import": "2026-12-06"
+  },
+  {
+    "name": "SwingersPlay",
+    "url": "https://www.swingersplay.com/",
+    "note": "Клубы и вечеринки.",
+    "status": "Ссылка · импорт не подключён",
+    "adapter": null,
+    "category": "club",
+    "enabled": false
+  },
+  {
+    "name": "ErotikMaps",
+    "url": "https://erotikmaps.com/swinger-club/germany",
+    "note": "Карта клубов; доступ ещё не подтверждён.",
+    "status": "Ссылка · импорт не подключён",
+    "adapter": null,
+    "category": "club",
+    "enabled": false
+  },
+  {
+    "name": "TrueSwingers",
+    "url": "https://www.trueswingers.com/",
+    "note": "Ресурс из исходного списка. Полный каталог пока не загружен.",
+    "status": "Ссылка · импорт не подключён",
+    "adapter": null,
+    "category": "club",
+    "enabled": false
+  },
+  {
+    "name": "Desirehub",
+    "url": "https://desirehub.de/",
+    "note": "Ресурс из исходного списка. Полный каталог пока не загружен.",
+    "status": "Ссылка · импорт не подключён",
+    "adapter": null,
+    "category": "club",
+    "enabled": false
+  },
+  {
+    "name": "Swingerclubs",
+    "url": "https://www.swingerclubs.de/place/category/swingerclubs/",
+    "note": "Публичные карточки заведений с адресом и координатами; без копирования обзоров.",
+    "status": "Импортировано: 78",
+    "adapter": "expanded",
+    "category": "club",
+    "enabled": true,
+    "last_import": "2026-12-06"
+  },
+  {
+    "name": "Swinger-Welt",
+    "url": "https://www.swinger-welt.de/",
+    "note": "Ресурс из исходного списка. Полный каталог пока не загружен.",
+    "status": "Ссылка · импорт не подключён",
+    "adapter": null,
+    "category": "club",
+    "enabled": false
+  },
+  {
+    "name": "German Adult News",
+    "url": "https://german-adult-news.com/",
+    "note": "Ресурс из исходного списка. Полный каталог пока не загружен.",
+    "status": "Ссылка · импорт не подключён",
+    "adapter": null,
+    "category": "club",
+    "enabled": false
+  },
+  {
+    "name": "r/swingersgermany",
+    "url": "https://www.reddit.com/r/swingersgermany/",
+    "note": "Ресурс из исходного списка. Полный каталог пока не загружен.",
+    "status": "Ссылка · импорт не подключён",
+    "adapter": null,
+    "category": "club",
+    "enabled": false
+  },
+  {
+    "name": "BiNe",
+    "url": "https://www.bine.net/bi-gruppen/",
+    "note": "Только группы с публичным адресом; молодёжные группы исключены. Это социальные встречи.",
+    "status": "Импортировано: 9",
+    "adapter": "expanded",
+    "category": "community",
+    "enabled": true,
+    "last_import": "2026-12-06"
+  },
+  {
+    "name": "Sexspielzeug — Sexkinos",
+    "url": "https://www.sexspielzeug.net/sexverzeichnis/kt-sexkinos/",
+    "note": "Ресурс из исходного списка. Полный каталог пока не загружен.",
+    "status": "Ссылка · импорт не подключён",
+    "adapter": null,
+    "category": "club",
+    "enabled": false
+  },
+  {
+    "name": "EroticAdvisor",
+    "url": "https://www.eroticadvisor.com/",
+    "note": "Ресурс из исходного списка. Полный каталог пока не загружен.",
+    "status": "Ссылка · импорт не подключён",
+    "adapter": null,
+    "category": "club",
+    "enabled": false
+  },
+  {
+    "name": "Chixxi",
+    "url": "https://www.chixxi.com/",
+    "note": "Ресурс из исходного списка. Полный каталог пока не загружен.",
+    "status": "Ссылка · импорт не подключён",
+    "adapter": null,
+    "category": "club",
+    "enabled": false
+  },
+  {
+    "name": "Berlin Stadtservice",
+    "url": "https://www.berlinstadtservice.de/",
+    "note": "Ресурс из исходного списка. Полный каталог пока не загружен.",
+    "status": "Ссылка · импорт не подключён",
+    "adapter": null,
+    "category": "club",
+    "enabled": false
+  },
+  {
+    "name": "Gay-Szene",
+    "url": "https://gay-szene.net/",
+    "note": "Публичные карточки cruising с метками карты. Профили, контакты и форум не импортируются.",
+    "status": "Импортировано: 20",
+    "adapter": "expanded",
+    "category": "outdoor",
+    "enabled": true,
+    "last_import": "2026-12-06"
+  },
+  {
+    "name": "inqueery",
+    "url": "https://www.inqueery.de/",
+    "note": "Ресурс из исходного списка. Полный каталог пока не загружен.",
+    "status": "Ссылка · импорт не подключён",
+    "adapter": null,
+    "category": "club",
+    "enabled": false
+  },
+  {
+    "name": "FKK-Karte",
+    "url": "https://www.fkk-karte.de/badeseen/_uebersicht.php",
+    "note": "Региональные списки FKK-водоёмов. Геокодирование названия; приблизительные метки.",
+    "status": "Импортировано: 48",
+    "adapter": "expanded",
+    "category": "fkk",
+    "enabled": true,
+    "last_import": "2026-12-06"
+  },
+  {
+    "name": "gay.de",
+    "url": "https://www.gay.de/",
+    "note": "Ресурс из исходного списка. Полный каталог пока не загружен.",
+    "status": "Ссылка · импорт не подключён",
+    "adapter": null,
+    "category": "club",
+    "enabled": false
+  },
+  {
+    "name": "INSOMNIA Berlin",
+    "url": "https://www.insomnia-berlin.de/",
+    "note": "Официальный источник. Базовые данные места проверены.",
+    "status": "Место добавлено · JSON-LD парсер",
+    "adapter": "jsonld",
+    "category": "club",
+    "enabled": true
+  },
+  {
+    "name": "Kino Hole",
+    "url": "https://kino-hole.de/",
+    "note": "Официальный источник. Адрес проверен.",
+    "status": "Место добавлено · JSON-LD парсер",
+    "adapter": "jsonld",
+    "category": "cinema",
+    "enabled": true
+  },
+  {
+    "name": "Lab.oratory",
+    "url": "https://www.lab-oratory.de/",
+    "note": "Официальный календарь; даты из опубликованной программы.",
+    "status": "Импортировано: 74",
+    "adapter": "lab",
+    "category": "club",
+    "enabled": true,
+    "last_import": "2026-12-06"
+  },
+  {
+    "name": "Stadt München — FKK",
+    "url": "https://stadt.muenchen.de/infos/fkk.html",
+    "note": "Официальный список FKK. Семь зон добавлены вручную по источнику.",
+    "status": "Места добавлены вручную",
+    "adapter": null,
+    "category": "fkk",
+    "enabled": false
+  },
+  {
+    "name": "Gay-Location",
+    "url": "https://www.gay-location.de/gay-cruising/deutschland",
+    "category": "club",
+    "note": "Общедоступная карта и структурированные карточки заведений по Германии.",
+    "adapter": "additional",
+    "enabled": true,
+    "status": "Импортировано: 91",
+    "last_import": "2026-12-06"
+  },
+  {
+    "name": "Adult Lifestyle",
+    "url": "https://www.adult-lifestyle.de/al/kategorie/erotik-clubs-und-co/",
+    "category": "club",
+    "note": "Только раздел Clubs & Co, публичные адреса и координаты.",
+    "adapter": "additional",
+    "enabled": true,
+    "status": "Импортировано: 4",
+    "last_import": "2026-12-06"
+  }
+]
