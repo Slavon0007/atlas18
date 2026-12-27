@@ -11171,10 +11171,10 @@
     "name": "Fohlenhof Weiher — FKK",
     "kind": "place",
     "category": "fkk",
-    "city": "Königsbrunn",
-    "address": "Fohlenhof Weiher, Königsbrunn",
-    "lat": 48.2376604,
-    "lng": 10.8717987,
+    "city": "Oberottmarshausen",
+    "address": "Fohlenhof Weiher, Oberottmarshausen",
+    "lat": 48.2375012,
+    "lng": 10.8728945,
     "source_url": "https://www.fkk-karte.de/badeseen/deutschland/bayern/7_schwaben/koenigsbrunn_fohlenhof_weiher.php",
     "source_name": "FKK-Karte",
     "description": "FKK-место из публичного регионального справочника. Метка получена геокодированием названия водоёма и города; это не точный вход и не граница FKK-зоны. Проверяйте указатели и актуальную информацию у источника. FKK не означает место сексуальных встреч.",
@@ -11192,7 +11192,7 @@
         "url": "https://www.fkk-karte.de/badeseen/deutschland/bayern/7_schwaben/koenigsbrunn_fohlenhof_weiher.php"
       }
     ],
-    "short_description": "Место отдыха без одежды · Königsbrunn. Границы FKK-зоны и доступ проверяйте по указателям; метка не обозначает место сексуальных встреч.",
+    "short_description": "Место отдыха без одежды · Oberottmarshausen. Границы FKK-зоны и доступ проверяйте по указателям; метка не обозначает место сексуальных встреч.",
     "aliases": []
   },
   {
@@ -11630,8 +11630,8 @@
     "category": "community",
     "city": "Tübingen",
     "address": "Herrenberger Straße 9, 72070",
-    "lat": 48.5236302,
-    "lng": 9.0506528,
+    "lat": 48.523649,
+    "lng": 9.0506481,
     "source_url": "https://www.bine.net/bi-gruppen/#7",
     "source_name": "BiNe",
     "description": "Публичная би+ группа / встреча из списка BiNe. Это социальная встреча, не сексуальное мероприятие. Адрес взят из справочника и геокодирован; расписание и место могут меняться. Даты не создаются из повторяющегося расписания автоматически.",
@@ -11658,8 +11658,8 @@
     "category": "community",
     "city": "Nürnberg",
     "address": "Sandstr. 1, 90443",
-    "lat": 49.4468679,
-    "lng": 11.0685672,
+    "lat": 49.4468598,
+    "lng": 11.0686304,
     "source_url": "https://www.bine.net/bi-gruppen/#9",
     "source_name": "BiNe",
     "description": "Публичная би+ группа / встреча из списка BiNe. Это социальная встреча, не сексуальное мероприятие. Адрес взят из справочника и геокодирован; расписание и место могут меняться. Даты не создаются из повторяющегося расписания автоматически.",
@@ -35452,6 +35452,7 @@
         "name": "FKK-Karte",
         "url": "https://www.fkk-karte.de/badeseen/deutschland/bayern/7_schwaben/marktoberdorf_baggersee.php"
       }
-    ]
+    ],
+    "aliases": []
   }
 ]
