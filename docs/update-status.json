@@ -1,0 +1,21 @@
+{
+  "schedule": "17 4 * * *",
+  "timezone": "UTC",
+  "sources": [
+    "BiBerlin — общественные встречи",
+    "BiNe",
+    "FKK-Karte",
+    "Stadt München — FKK"
+  ],
+  "limit_per_source": 60,
+  "last_run_at": "2026-12-27T14:40:18.829890+00:00",
+  "last_success_by_source": {
+    "BiNe": "2026-12-27T14:38:29.087319+00:00",
+    "FKK-Karte": "2026-12-27T14:38:30.570481+00:00",
+    "Stadt München — FKK": "2026-12-27T14:39:34.066188+00:00",
+    "BiBerlin — общественные встречи": "2026-12-27T14:39:34.676054+00:00"
+  },
+  "status": "ok",
+  "received": 75,
+  "added": 1
+}

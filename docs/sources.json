@@ -192,7 +192,7 @@
     "name": "FKK-Karte",
     "url": "https://www.fkk-karte.de/badeseen/_uebersicht.php",
     "note": "Региональные списки FKK-водоёмов. Геокодирование названия; приблизительные метки.",
-    "status": "Импортировано: 48",
+    "status": "Импортировано: 49",
     "adapter": "expanded",
     "category": "fkk",
     "enabled": true,

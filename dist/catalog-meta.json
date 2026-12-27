@@ -1,9 +1,8 @@
 {
-  "before": 1273,
-  "total": 1282,
-  "added": 9,
-  "places": 1199,
+  "total": 1283,
+  "places": 1200,
   "events": 83,
-  "cities": 549,
-  "updated_at": "2026-12-27T14:33:08.765651+00:00"
+  "cities": 550,
+  "updated_at": "2026-12-27T14:40:18.829890+00:00",
+  "added": 1
 }
