@@ -10,7 +10,7 @@ export function visibleRecords(rows,{query='',source='all',category='all',mode='
   if(category!=='all'&&p.category!==category)return false;
   if(mode!=='all'&&p.kind!==mode)return false;
   if(favoritesOnly&&!favoriteIds.includes(p.id))return false;
-  if(verifiedOnly&&!p.verified&&!p.local)return false;
+  if(verifiedOnly&&p.verified!==true)return false;
   if(exactOnly&&p.precision!=='exact')return false;
   if(q&&!normalizeText([p.name,p.city,p.address,...(p.tags||[])].join(' ')).includes(q))return false;
   if(center&&haversineKm(center[0],center[1],p.lat,p.lng)>radius)return false;

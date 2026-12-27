@@ -29,6 +29,11 @@ jobs:
           python-version: '3.12'
       - name: Test scheduled collection safeguards
         run: python -B -m unittest tests.test_daily_refresh tests.test_community
+      - name: Check map and filters
+        run: |
+          node --check dist/app.js
+          node --test tests/*.test.mjs
+          python -B scripts/check_static.py
       - name: Refresh recreation and community sources
         if: github.event_name != 'push'
         run: python -B -m backend.daily_refresh --limit 60

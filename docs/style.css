@@ -9,3 +9,6 @@
 .source-health{font-size:13px;margin-top:8px;line-height:1.5;color:#47663c}.source-health small{display:block;color:#78866c}.source-health.error,.source-health.blocked,.source-health.empty{color:#955340}.source-health.partial,.source-health.not_connected{color:#967336}.source-state{white-space:normal;max-width:145px;flex-shrink:0}
 
 .card h3,.card p,.source-row a,.source-health{overflow-wrap:anywhere}
+
+@media(max-width:680px){body{overflow:hidden}}
+@media(max-width:380px){header{padding:0 10px;gap:6px}.brand{gap:6px;white-space:nowrap;flex-shrink:0}.brand img{width:26px;height:26px}.brand small{display:none}nav{flex-wrap:nowrap;flex-shrink:0}nav button{padding:7px}.head-actions .dark{padding:8px;font-size:10px;max-width:68px}}
