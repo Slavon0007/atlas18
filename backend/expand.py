@@ -18,7 +18,8 @@ def links(html,base):
  return list(dict.fromkeys(urljoin(base,unescape(x)) for x in re.findall(r'href=[\x22\x27]([^\x22\x27]+)',html)))
 
 class PublicClient:
- def __init__(self):
+ def __init__(self,max_age=86400):
+  self.max_age=max_age;self.metrics={};self.requests=0;self.cache_hits=0
   self.cache=ROOT/'.cache/expanded';self.cache.mkdir(parents=True,exist_ok=True);self.robots={};self.last={};self.errors=[]
  def allowed(self,url):
   p=urlparse(url);origin=p.scheme+'://'+p.netloc
@@ -38,10 +39,12 @@ class PublicClient:
   if api and not url.startswith('https://photon.komoot.io/api/'):
    raise ValueError('Неизвестный геокодер API')
   delay=1.5 if api else self.allowed(url);host=urlparse(url).netloc;file=self.cache/(hashlib.sha256(url.encode()).hexdigest()+'.txt')
-  if file.exists() and time.time()-file.stat().st_mtime<86400:return file.read_text(encoding='utf-8')
+  if file.exists() and time.time()-file.stat().st_mtime<(2592000 if api else self.max_age):
+   self.cache_hits+=1;return file.read_text(encoding='utf-8')
   wait=delay-(time.monotonic()-self.last.get(host,0))
   if wait>0:time.sleep(wait)
   self.last[host]=time.monotonic()
+  self.requests+=1
   with urlopen(Request(url,headers={'User-Agent':UA,'Accept':'text/html, application/json'}),timeout=25) as r:
    if urlparse(r.url).netloc.removeprefix('www.')!=host.removeprefix('www.'):raise RuntimeError('Редирект на другой сайт')
    raw=r.read(5_000_001)

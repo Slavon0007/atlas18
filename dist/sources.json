@@ -7,7 +7,7 @@
     "adapter": "joy",
     "category": "club",
     "enabled": true,
-    "last_import": "2026-12-06"
+    "last_import": "2026-12-27"
   },
   {
     "name": "JOYclub — кино",
@@ -17,17 +17,17 @@
     "adapter": "joy",
     "category": "cinema",
     "enabled": true,
-    "last_import": "2026-12-06"
+    "last_import": "2026-12-27"
   },
   {
     "name": "Poppen.de",
     "url": "https://www.poppen.de/locations",
     "note": "Публичные списки шести категорий с пагинацией. Только данные мест; без профилей авторов и медиа.",
-    "status": "Импортировано: 461",
+    "status": "Импортировано: 471",
     "adapter": "additional",
     "category": "club",
     "enabled": true,
-    "last_import": "2026-12-06"
+    "last_import": "2026-12-27"
   },
   {
     "name": "Swingerglück",
@@ -46,7 +46,7 @@
     "adapter": "additional",
     "category": "club",
     "enabled": true,
-    "last_import": "2026-12-06"
+    "last_import": "2026-12-27"
   },
   {
     "name": "SwingersPlay",
@@ -60,11 +60,12 @@
   {
     "name": "ErotikMaps",
     "url": "https://erotikmaps.com/swinger-club/germany",
-    "note": "Карта клубов; доступ ещё не подтверждён.",
-    "status": "Ссылка · импорт не подключён",
-    "adapter": null,
+    "note": "Подключён публичный импорт; результат последнего живого прогона указан отдельно.",
+    "status": "Импортировано: 44",
+    "adapter": "extras",
     "category": "club",
-    "enabled": false
+    "enabled": true,
+    "last_import": "2026-12-27"
   },
   {
     "name": "TrueSwingers",
@@ -92,7 +93,7 @@
     "adapter": "expanded",
     "category": "club",
     "enabled": true,
-    "last_import": "2026-12-06"
+    "last_import": "2026-12-27"
   },
   {
     "name": "Swinger-Welt",
@@ -125,20 +126,21 @@
     "name": "BiNe",
     "url": "https://www.bine.net/bi-gruppen/",
     "note": "Только группы с публичным адресом; молодёжные группы исключены. Это социальные встречи.",
-    "status": "Импортировано: 9",
+    "status": "Импортировано: 10",
     "adapter": "expanded",
     "category": "community",
     "enabled": true,
-    "last_import": "2026-12-06"
+    "last_import": "2026-12-27"
   },
   {
     "name": "Sexspielzeug — Sexkinos",
     "url": "https://www.sexspielzeug.net/sexverzeichnis/kt-sexkinos/",
-    "note": "Ресурс из исходного списка. Полный каталог пока не загружен.",
-    "status": "Ссылка · импорт не подключён",
-    "adapter": null,
+    "note": "Подключён публичный импорт; результат последнего живого прогона указан отдельно.",
+    "status": "Импортировано: 58",
+    "adapter": "extras",
     "category": "club",
-    "enabled": false
+    "enabled": true,
+    "last_import": "2026-12-27"
   },
   {
     "name": "EroticAdvisor",
@@ -175,7 +177,7 @@
     "adapter": "expanded",
     "category": "outdoor",
     "enabled": true,
-    "last_import": "2026-12-06"
+    "last_import": "2026-12-27"
   },
   {
     "name": "inqueery",
@@ -194,34 +196,53 @@
     "adapter": "expanded",
     "category": "fkk",
     "enabled": true,
-    "last_import": "2026-12-06"
+    "last_import": "2026-12-27"
   },
   {
     "name": "gay.de",
     "url": "https://www.gay.de/",
-    "note": "Ресурс из исходного списка. Полный каталог пока не загружен.",
-    "status": "Ссылка · импорт не подключён",
-    "adapter": null,
+    "note": "Подключён публичный импорт; результат последнего живого прогона указан отдельно.",
+    "status": "Импортировано: 60",
+    "adapter": "extras",
     "category": "club",
-    "enabled": false
+    "enabled": true,
+    "last_import": "2026-12-27"
   },
   {
     "name": "INSOMNIA Berlin",
     "url": "https://www.insomnia-berlin.de/",
-    "note": "Официальный источник. Базовые данные места проверены.",
-    "status": "Место добавлено · JSON-LD парсер",
-    "adapter": "jsonld",
+    "note": "Автоматическая сверка адреса с официальной контактной страницей. Импорт одной площадки; календарь отдельно не подключён.",
+    "status": "Импортировано: 1",
+    "adapter": "official_venue",
     "category": "club",
-    "enabled": true
+    "enabled": true,
+    "verification_url": "https://www.insomnia-berlin.de/kontakt.html",
+    "venue_seed": {
+      "name": "INSOMNIA Berlin",
+      "address": "Alt-Tempelhof 17-19, 12099 Berlin, Germany",
+      "city": "Berlin",
+      "lat": 52.4655581,
+      "lng": 13.3860876
+    },
+    "last_import": "2026-12-27"
   },
   {
     "name": "Kino Hole",
     "url": "https://kino-hole.de/",
-    "note": "Официальный источник. Адрес проверен.",
-    "status": "Место добавлено · JSON-LD парсер",
-    "adapter": "jsonld",
+    "note": "Автоматическая сверка адреса с официальной контактной страницей. Импорт одной площадки; календарь отдельно не подключён.",
+    "status": "Импортировано: 1",
+    "adapter": "official_venue",
     "category": "cinema",
-    "enabled": true
+    "enabled": true,
+    "verification_url": "https://kino-hole.de/impressum",
+    "venue_seed": {
+      "name": "Kino Hole",
+      "address": "Höninger Weg 18, 50969",
+      "city": "Köln",
+      "lat": 50.9215,
+      "lng": 6.9437
+    },
+    "last_import": "2026-12-27"
   },
   {
     "name": "Lab.oratory",
@@ -231,7 +252,7 @@
     "adapter": "lab",
     "category": "club",
     "enabled": true,
-    "last_import": "2026-12-06"
+    "last_import": "2026-12-27"
   },
   {
     "name": "Stadt München — FKK",
@@ -250,7 +271,7 @@
     "adapter": "additional",
     "enabled": true,
     "status": "Импортировано: 91",
-    "last_import": "2026-12-06"
+    "last_import": "2026-12-27"
   },
   {
     "name": "Adult Lifestyle",
@@ -259,7 +280,7 @@
     "note": "Только раздел Clubs & Co, публичные адреса и координаты.",
     "adapter": "additional",
     "enabled": true,
-    "status": "Импортировано: 4",
-    "last_import": "2026-12-06"
+    "status": "Импортировано: 26",
+    "last_import": "2026-12-27"
   }
 ]

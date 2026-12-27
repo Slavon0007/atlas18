@@ -5,3 +5,7 @@
 .load-more{padding:14px;border:1px solid #c9d7bb;border-radius:9px;background:#edf3e6;color:#385735;font-size:14px}
 
 .card .card-summary{margin:10px 0 0;font-size:14px;line-height:1.55;color:#50664f}.detail-summary{font-size:16px;line-height:1.6;color:#304e38}.source-description{font-size:13px;color:#7a8775}
+
+.source-health{font-size:13px;margin-top:8px;line-height:1.5;color:#47663c}.source-health small{display:block;color:#78866c}.source-health.error,.source-health.blocked,.source-health.empty{color:#955340}.source-health.partial,.source-health.not_connected{color:#967336}.source-state{white-space:normal;max-width:145px;flex-shrink:0}
+
+.card h3,.card p,.source-row a,.source-health{overflow-wrap:anywhere}

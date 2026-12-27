@@ -34,7 +34,7 @@ def usable_public_place(name,street,zipcode):
  if named_zips and str(zipcode or '') not in named_zips:return False
  return True
 
-def parse_poppen(html):
+def parse_poppen(html,origin='https://www.poppen.de',source_name='Poppen.de',category_aliases=None):
  payload=poppen_payload(html)
  if not payload:return [],None
  rows=[]
@@ -42,6 +42,7 @@ def parse_poppen(html):
   # Whitelist only place fields. Never traverse creator / owner / media / member objects.
   if not isinstance(place,dict) or place.get('cms_type') not in ('place','club') or place.get('status_string')!='open':continue
   kind=str((place.get('category') or {}).get('category_url_name','')).casefold()
+  kind=(category_aliases or {}).get(kind,kind)
   if kind not in POPPEN_CATEGORIES:continue
   geo=place.get('geo_location') or {}
   if geo.get('country_iso')!='DE':continue
@@ -52,8 +53,8 @@ def parse_poppen(html):
   raw=place.get('raw_location') or {};street=raw.get('location_street') if isinstance(raw,dict) else ''
   if not usable_public_place(place.get('name',''),street,geo.get('zipcode')):continue
   address=', '.join(str(s).strip() for s in [street or place.get('name'),geo.get('zipcode')] if s)
-  row=record(place.get('name',''),geo.get('city',''),address,lat,lng,POPPEN_CATEGORIES[kind][0],'https://www.poppen.de'+path,'Poppen.de','Публичная карточка места Poppen.de. Название, адрес и координаты — из записи места, а не из профиля автора. Метка сообщества не подтверждает текущую активность, режим работы или разрешение на сексуальные действия.')
-  if row:row['id']='poppen-'+id;row['region']=geo.get('region','');row['tags']=[(place.get('category') or {}).get('category_name',kind)];rows.append(row)
+  row=record(place.get('name',''),geo.get('city',''),address,lat,lng,POPPEN_CATEGORIES[kind][0],origin+path,source_name,'Публичная карточка места '+source_name+'. Название, адрес и координаты — из записи места, а не из профиля автора. Метка сообщества не подтверждает текущую активность, режим работы или разрешение на сексуальные действия.')
+  if row:row['id']=('poppen-' if source_name=='Poppen.de' else 'gayde-')+id;row['region']=geo.get('region','');row['tags']=[(place.get('category') or {}).get('category_name',kind)];rows.append(row)
  return rows,{k:payload.get(k) for k in ('page','limit','total','page_url')}
 
 def cache_safe_poppen(client,url,html):
@@ -76,9 +77,9 @@ def cache_safe_poppen(client,url,html):
  (client.cache/(hashlib.sha256(url.encode()).hexdigest()+'.txt')).write_text(safe_html,encoding='utf-8')
 
 def poppen(client,limit):
- rows=[]
+ rows=[];category_reports=[]
  for kind,(category,path) in POPPEN_CATEGORIES.items():
-  base='https://www.poppen.de'+path;pending=[base];seen=set();found=[]
+  base='https://www.poppen.de'+path;pending=[base];seen=set();found=[];meta=None
   while pending and len(found)<limit and len(seen)<10:
    url=pending.pop(0)
    if url in seen:continue
@@ -91,7 +92,9 @@ def poppen(client,limit):
      if re.fullmatch(re.escape(base)+r'\?page=\d+',link) and link not in seen and link not in pending:pending.append(link)
     cache_safe_poppen(client,url,html)
    except Exception as e:client.errors.append({'source':'Poppen.de','url':url,'error':str(e)[:160]})
+  category_reports.append({'category':kind,'pages':len(seen),'records':len(deduplicate(found[:limit])),'source_total':(meta or {}).get('total'),'has_more':bool(meta and (meta.get('page',1)*meta.get('limit',24)<meta.get('total',0)))})
   rows.extend(found[:limit]);print(json.dumps({'progress':'Poppen.de','category':kind,'pages':len(seen),'records':min(len(found),limit)},ensure_ascii=False),flush=True)
+ client.metrics.update(categories=category_reports,limited=any(c['has_more'] for c in category_reports))
  return rows
 
 def swing_directory(client,limit):
@@ -139,6 +142,24 @@ def gay_location(client,limit):
   except Exception as e:client.errors.append({'source':'Gay-Location','url':link,'error':str(e)[:160]})
  return rows
 
+def parse_adult_lifestyle(html,source):
+ # Recover address locality from the site's explicit visible address, never from a guessed name.
+ matches=re.findall(r'<span[^>]*class="[^"]*drts-location-address[^"]*"[^>]*>(.*?)</span>',html,re.S|re.I)
+ visible=clean(matches[0]) if matches else ''
+ address_match=re.search(r',\s*(\d{5})\s+([^,]+)',visible)
+ if address_match:
+  from backend.collector import walk
+  for raw in re.findall(r'<script[^>]*type=[\x22\x27]application/ld\+json[\x22\x27][^>]*>(.*?)</script>',html,re.S|re.I):
+   try:block=json.loads(raw)
+   except ValueError:continue
+   changed=False
+   for item in walk(block):
+    address=item.get('address')
+    if isinstance(address,dict) and item.get('geo') and not address.get('addressLocality'):
+     address['addressLocality']=address_match[2].strip();address['postalCode']=address_match[1];changed=True
+   if changed:html+='<script type="application/ld+json">'+json.dumps(block)+'</script>'
+ return deduplicate(parse_jsonld(html,source))
+
 def adult_lifestyle(client,limit):
  base='https://www.adult-lifestyle.de/al/kategorie/erotik-clubs-und-co/';pending=[base];seen=set();details=[];rows=[]
  while pending and len(details)<limit and len(seen)<8:
@@ -148,14 +169,17 @@ def adult_lifestyle(client,limit):
   for link in links(client.get(u),u):
    if re.fullmatch(r'https://www\.adult-lifestyle\.de/al/[^/#]+/',link) and link not in details:details.append(link)
    if link.startswith(base+'page/') and link not in seen and link not in pending:pending.append(link)
+ skipped=0
  for link in details[:limit]:
   try:
-   parsed=parse_jsonld(client.get(link),{'name':'Adult Lifestyle','url':link,'category':'club'})
+   parsed=parse_adult_lifestyle(client.get(link),{'name':'Adult Lifestyle','url':link,'category':'club'})
+   if not parsed:skipped+=1
    for row in parsed:
     row['source_url']=link;row['source_name']='Adult Lifestyle';row['description']='Публичная карточка заведения из раздела «Clubs & Co» Adult Lifestyle. Фактические адрес и координаты — из структурированных данных. Условия посещения уточняйте у заведения.'
     if re.search(r'kino|cinema',row['name'],re.I):row['category']='cinema'
     rows.append(row)
   except Exception as e:client.errors.append({'source':'Adult Lifestyle','url':link,'error':str(e)[:160]})
+ client.metrics.update(discovered=len(details),visited=min(limit,len(details)),skipped=skipped,limited=len(details)>limit)
  return rows
 
 ADAPTERS={'Poppen.de':poppen,'Swing.directory':swing_directory,'Gay-Location':gay_location,'Adult Lifestyle':adult_lifestyle}

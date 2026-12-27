@@ -53,7 +53,8 @@ def parse_jsonld(html,source):
  page=Page();page.feed(html);rows=[]
  for block in page.blocks:
   for item in walk(block):
-   kinds=item.get('@type',[]);kinds=[kinds] if isinstance(kinds,str) else kinds
+   kinds=item.get('@type',[]) or [];kinds=[kinds] if isinstance(kinds,str) else kinds
+   if not isinstance(kinds,list):continue
    if not set(kinds)&{'Event','SocialEvent','DanceEvent','MusicEvent','NightClub','MovieTheater','Place','LocalBusiness'}:continue
    event=any(k.endswith('Event') for k in kinds)
    location=item.get('location') or item
@@ -78,7 +79,7 @@ def parse_jsonld(html,source):
     if item.get('eventStatus','').endswith(('EventCancelled','EventPostponed')):continue
    url=http_url(item.get('url'),source['url']) or source['url']
    key='|'.join([name,city,street,start[:10] if event else ''])
-   rows.append(dict(id='src-'+hashlib.sha256(key.encode()).hexdigest()[:18],name=name[:160],city=city,address=street,lat=lat,lng=lng,source_url=url,source_name=source['name'],category=source['category'],kind='event' if event else 'place',start_date=start[:10] if event else '',end_date=str(item.get('endDate') or start)[:10] if event else '',description='Информация из структурированных данных источника. Требует редакционной проверки.',tags=[],precision='exact',verified=False,checked_at=dt.date.today().isoformat()))
+   rows.append(dict(id='src-'+hashlib.sha256(key.encode()).hexdigest()[:18],name=name[:160],city=city,address=street+((', '+str(address.get('postalCode'))) if address.get('postalCode') and str(address.get('postalCode')) not in street else ''),postal_code=str(address.get('postalCode','')),lat=lat,lng=lng,source_url=url,source_name=source['name'],category=source['category'],kind='event' if event else 'place',start_date=start[:10] if event else '',end_date=str(item.get('endDate') or start)[:10] if event else '',description='Информация из структурированных данных источника. Требует редакционной проверки.',tags=[],precision='exact',verified=False,checked_at=dt.date.today().isoformat()))
  return rows
 
 def parse_lab(html,source):
@@ -98,10 +99,13 @@ def parse_lab(html,source):
 def parse_joy(html,source,url):
  page=Page();page.feed(html);rows=[]
  # Only the public business schema and venue map are used; personal profiles are excluded.
- businesses=[item for block in page.blocks for item in walk(block) if item.get('@type') in ('AdultEntertainment','NightClub','MovieTheater','LocalBusiness')]
+ businesses=[item for block in page.blocks for item in walk(block) if set([item.get('@type')] if isinstance(item.get('@type'),str) else (item.get('@type') or []))&{'AdultEntertainment','NightClub','MovieTheater','LocalBusiness'}]
  for item in businesses:
   address=item.get('address') or {}
-  if not isinstance(address,dict) or address.get('addressCountry','').lower() not in ('de','deutschland','germany'):continue
+  if not isinstance(address,dict):continue
+  country=address.get('addressCountry','')
+  if isinstance(country,dict):country=country.get('name') or country.get('@id') or ''
+  if str(country).casefold() not in ('de','deutschland','germany'):continue
   city=address.get('addressLocality');street=address.get('streetAddress');name=item.get('name')
   if not all(isinstance(s,str) and s.strip() for s in (city,street,name)):continue
   point=next((m for m in page.maps if m.get('city')==city and m.get('street')==street),None)
@@ -116,22 +120,27 @@ def cached_fetch(url,cache):
  file=cache/(hashlib.sha256(url.encode()).hexdigest()+'.html')
  return file.read_text(encoding='utf-8') if file.exists() and time.time()-file.stat().st_mtime<3600 else fetch(url,file)
 
-def crawl_joy(source,cache,limit):
- html=cached_fetch(source['url'],cache);page=Page();page.feed(html)
+def crawl_joy(source,cache,limit,client=None):
+ read=lambda url:client.get(url) if client else cached_fetch(url,cache)
+ html=read(source['url']);page=Page();page.feed(html)
  page.links=[unescape(x) for x in re.findall(r'href=[\x22\x27]([^\x22\x27]+)',html)]
  region_links=list(dict.fromkeys(u for u in page.links if u.startswith(source['url']) and u.endswith('.html')))
  profiles=list(dict.fromkeys(u for u in page.links if re.fullmatch(r'https://www\.joyclub\.de/(?:club|cinema)/\d+\.[\w-]+\.html',u)))
  for region in region_links:
   if len(profiles)>=limit:break
   try:
-   p=Page();region_html=cached_fetch(region,cache);p.feed(region_html)
+   p=Page();region_html=read(region);p.feed(region_html)
    p.links=[unescape(x) for x in re.findall(r'href=[\x22\x27]([^\x22\x27]+)',region_html)]
    profiles=list(dict.fromkeys(profiles+[u for u in p.links if re.fullmatch(r'https://www\.joyclub\.de/(?:club|cinema)/\d+\.[\w-]+\.html',u)]))
-  except Exception:continue
+  except Exception as exc:
+   if client:client.errors.append({'source':source['name'],'url':region,'error':str(exc)[:160]})
+   continue
  rows=[];failures=0
  for url in profiles[:limit]:
-  try:rows.extend(parse_joy(cached_fetch(url,cache),source,url))
-  except Exception:failures+=1
+  try:rows.extend(parse_joy(read(url),source,url))
+  except Exception as exc:
+   failures+=1
+   if client:client.errors.append({'source':source['name'],'url':url,'error':str(exc)[:160]})
  print(json.dumps({'progress':source['name'],'visited':min(len(profiles),limit),'parsed':len(rows),'errors':failures},ensure_ascii=False),flush=True)
  return rows
 
@@ -162,32 +171,15 @@ def deduplicate(rows):
  return list(result.values())
 
 def main():
- parser=argparse.ArgumentParser();parser.add_argument('--source');parser.add_argument('--limit',type=int,default=30);args=parser.parse_args()
+ parser=argparse.ArgumentParser();parser.add_argument('--source');parser.add_argument('--limit',type=int,default=96);parser.add_argument('--fresh',action='store_true');args=parser.parse_args()
+ from backend.audit import audit
  sources=json.loads((ROOT/'dist/sources.json').read_text(encoding='utf-8'))
  selected=[s for s in sources if s.get('enabled') and (not args.source or s['name']==args.source)]
  if not selected:raise SystemExit('Нет подключённых источников с таким именем')
- cache=ROOT/'.cache';cache.mkdir(exist_ok=True)
- candidates=[];report=[]
- for s in selected:
-  try:
-   if s['adapter']=='additional':
-    from .additional import PublicClient,ADAPTERS
-    rows=ADAPTERS[s['name']](PublicClient(),max(1,min(250,args.limit)))
-   elif s['adapter']=='expanded':
-    from .expand import PublicClient,ADAPTERS
-    rows=ADAPTERS[s['name']](PublicClient(),max(1,min(250,args.limit)))
-   elif s['adapter']=='joy':rows=crawl_joy(s,cache,max(1,min(300,args.limit)))
-   else:
-    html=cached_fetch(s['url'],cache)
-    rows=parse_lab(html,s) if s['adapter']=='lab' else parse_jsonld(html,s)
-   candidates.extend(rows);report.append({'source':s['name'],'status':'ok' if rows else 'no_structured_records','count':len(rows)})
-  except Exception as exc:report.append({'source':s['name'],'status':'error','message':str(exc)[:200]})
- candidates=deduplicate(candidates)
- # An atomic review queue per run; current published catalogue is left intact.
- run=dt.datetime.now().strftime('%Y%m%d-%H%M%S')
- output=ROOT/'data/review';output.mkdir(parents=True,exist_ok=True)
+ report,candidates=audit(selected,max(1,min(300,args.limit)),args.fresh)
+ run=dt.datetime.now().strftime('%Y%m%d-%H%M%S');output=ROOT/'data/review';output.mkdir(parents=True,exist_ok=True)
  (output/(run+'.json')).write_text(json.dumps(candidates,ensure_ascii=False,indent=2),encoding='utf-8')
- (output/(run+'-report.json')).write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
- print(json.dumps({'candidates':len(candidates),'output':str(output),'report':report},ensure_ascii=False))
+ (output/(run+'-report.json')).write_text(json.dumps({'sources':report,'fresh':args.fresh},ensure_ascii=False,indent=2),encoding='utf-8')
+ print(json.dumps({'candidates':len(candidates),'output':str(output),'report':report},ensure_ascii=False),flush=True)
 
 if __name__=='__main__':main()

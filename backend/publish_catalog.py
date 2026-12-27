@@ -16,6 +16,7 @@ def distance(a,b):
  return 6371008.8*2*math.asin(min(1,math.sqrt(h)))
 
 def same_record(a,b):
+ if a['id']==b['id']:return a['kind']==b['kind']
  if a['kind']!=b['kind'] or a['category']!=b['category']:return False
  if a.get('start_date','')!=b.get('start_date',''):return False
  if a['id']==b['id']:return True
@@ -25,7 +26,10 @@ def same_record(a,b):
  if min(len(name_a),len(name_b))<4:return False
  similar=name_a==name_b or SequenceMatcher(None,name_a,name_b).ratio()>=.88
  # Same-brand locations at different addresses must remain distinct.
- return similar and distance(a,b)<=150
+ street_a=norm(a['address'].split(',')[0]).replace('strasse','str')
+ street_b=norm(b['address'].split(',')[0]).replace('strasse','str')
+ same_address=bool(number_a and number_b) and street_a==street_b and norm(a['city'])==norm(b['city'])
+ return similar and (distance(a,b)<=150 or (same_address and distance(a,b)<=1000))
 
 def provenance(p):
  items=p.get('sources') or [{'name':p.get('source_name') or 'Первичный источник','url':p['source_url']}]
@@ -47,6 +51,7 @@ def merge_records(current,incoming):
    updated.update({k:p[k] for k in ('lat','lng','address','precision')})
   if old.get('source_url')==p.get('source_url'):
    updated.update({k:v for k,v in p.items() if k not in ('id','sources','verified')})
+  updated['aliases']=list(dict.fromkeys(old.get('aliases',[])+p.get('aliases',[])+([p['id']] if old['id']!=p['id'] else [])))
   updated['checked_at']=max(old.get('checked_at',''),p.get('checked_at',''));updated['sources']=combined
   result[index]=updated
  return result
@@ -55,6 +60,7 @@ def main():
  parser=argparse.ArgumentParser();parser.add_argument('files',nargs='+');args=parser.parse_args()
  current=json.loads((ROOT/'dist/catalog.json').read_text(encoding='utf-8'))
  before=len(current)
+ current=merge_records([],current)
  for name in args.files:
   rows=json.loads(Path(name).read_text(encoding='utf-8'))
   if not isinstance(rows,list):raise SystemExit('Ожидается список записей: '+name)
