@@ -1,0 +1,5 @@
+.quality-filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.quality-filters button{padding:8px 11px;border:1px solid #dee5d9;border-radius:8px;font-size:13px;background:#fff;color:#5a6b58}
+.quality-filters button[aria-pressed="true"]{background:#e8f0dc;border-color:#b5c99a;color:#2f4a32;font-weight:600}
+.detail-actions a.secondary{background:#fff;color:#274638}
+.card.selected{outline:2px solid #96ad7c}
