@@ -45,7 +45,7 @@
     "lat": 48.1011,
     "lng": 11.5488,
     "source_url": "https://stadt.muenchen.de/infos/fkk.html",
-    "description": "Выделенная зона отдыха без одежды из списка города Мюнхена. Метка приблизительная: границы зоны проверяйте по официальной карте и указателям. Не обозначает место сексуальных встреч.",
+    "description": "Название зоны сверено с официальным перечнем города Мюнхена. Существующая метка приблизительная и не задаёт границы зоны: используйте муниципальную карту и указатели. FKK — отдых без одежды.",
     "tags": [
       "FKK",
       "Природа"
@@ -53,15 +53,21 @@
     "region": "Bayern",
     "kind": "place",
     "verified": true,
-    "checked_at": "2026-12-06",
+    "checked_at": "2026-12-27",
     "precision": "approximate",
     "short_description": "Место отдыха без одежды · München. Границы FKK-зоны и доступ проверяйте по указателям; метка не обозначает место сексуальных встреч.",
     "sources": [
       {
         "name": "Первичный источник",
         "url": "https://stadt.muenchen.de/infos/fkk.html"
+      },
+      {
+        "name": "Stadt München — FKK",
+        "url": "https://stadt.muenchen.de/infos/fkk.html"
       }
-    ]
+    ],
+    "source_name": "Stadt München — FKK",
+    "aliases": []
   },
   {
     "id": "schonfeld",
@@ -72,7 +78,7 @@
     "lat": 48.1456,
     "lng": 11.5867,
     "source_url": "https://stadt.muenchen.de/infos/fkk.html",
-    "description": "Выделенная зона отдыха без одежды из списка города Мюнхена. Метка приблизительная: границы зоны проверяйте по официальной карте и указателям. Не обозначает место сексуальных встреч.",
+    "description": "Название зоны сверено с официальным перечнем города Мюнхена. Существующая метка приблизительная и не задаёт границы зоны: используйте муниципальную карту и указатели. FKK — отдых без одежды.",
     "tags": [
       "FKK",
       "Природа"
@@ -80,15 +86,21 @@
     "region": "Bayern",
     "kind": "place",
     "verified": true,
-    "checked_at": "2026-12-06",
+    "checked_at": "2026-12-27",
     "precision": "approximate",
     "short_description": "Место отдыха без одежды · München. Границы FKK-зоны и доступ проверяйте по указателям; метка не обозначает место сексуальных встреч.",
     "sources": [
       {
         "name": "Первичный источник",
         "url": "https://stadt.muenchen.de/infos/fkk.html"
+      },
+      {
+        "name": "Stadt München — FKK",
+        "url": "https://stadt.muenchen.de/infos/fkk.html"
       }
-    ]
+    ],
+    "source_name": "Stadt München — FKK",
+    "aliases": []
   },
   {
     "id": "schwabing",
@@ -99,7 +111,7 @@
     "lat": 48.1815,
     "lng": 11.6088,
     "source_url": "https://stadt.muenchen.de/infos/fkk.html",
-    "description": "Выделенная зона отдыха без одежды из списка города Мюнхена. Метка приблизительная: границы зоны проверяйте по официальной карте и указателям. Не обозначает место сексуальных встреч.",
+    "description": "Название зоны сверено с официальным перечнем города Мюнхена. Существующая метка приблизительная и не задаёт границы зоны: используйте муниципальную карту и указатели. FKK — отдых без одежды.",
     "tags": [
       "FKK",
       "Природа"
@@ -107,15 +119,21 @@
     "region": "Bayern",
     "kind": "place",
     "verified": true,
-    "checked_at": "2026-12-06",
+    "checked_at": "2026-12-27",
     "precision": "approximate",
     "short_description": "Место отдыха без одежды · München. Границы FKK-зоны и доступ проверяйте по указателям; метка не обозначает место сексуальных встреч.",
     "sources": [
       {
         "name": "Первичный источник",
         "url": "https://stadt.muenchen.de/infos/fkk.html"
+      },
+      {
+        "name": "Stadt München — FKK",
+        "url": "https://stadt.muenchen.de/infos/fkk.html"
       }
-    ]
+    ],
+    "source_name": "Stadt München — FKK",
+    "aliases": []
   },
   {
     "id": "isarinsel",
@@ -126,7 +144,7 @@
     "lat": 48.191,
     "lng": 11.633,
     "source_url": "https://stadt.muenchen.de/infos/fkk.html",
-    "description": "Выделенная зона отдыха без одежды из списка города Мюнхена. Метка приблизительная: границы зоны проверяйте по официальной карте и указателям. Не обозначает место сексуальных встреч.",
+    "description": "Название зоны сверено с официальным перечнем города Мюнхена. Существующая метка приблизительная и не задаёт границы зоны: используйте муниципальную карту и указатели. FKK — отдых без одежды.",
     "tags": [
       "FKK",
       "Природа"
@@ -134,15 +152,21 @@
     "region": "Bayern",
     "kind": "place",
     "verified": true,
-    "checked_at": "2026-12-06",
+    "checked_at": "2026-12-27",
     "precision": "approximate",
     "short_description": "Место отдыха без одежды · München. Границы FKK-зоны и доступ проверяйте по указателям; метка не обозначает место сексуальных встреч.",
     "sources": [
       {
         "name": "Первичный источник",
         "url": "https://stadt.muenchen.de/infos/fkk.html"
+      },
+      {
+        "name": "Stadt München — FKK",
+        "url": "https://stadt.muenchen.de/infos/fkk.html"
       }
-    ]
+    ],
+    "source_name": "Stadt München — FKK",
+    "aliases": []
   },
   {
     "id": "maria",
@@ -153,7 +177,7 @@
     "lat": 48.0835,
     "lng": 11.5461,
     "source_url": "https://stadt.muenchen.de/infos/fkk.html",
-    "description": "Выделенная зона отдыха без одежды из списка города Мюнхена. Метка приблизительная: границы зоны проверяйте по официальной карте и указателям. Не обозначает место сексуальных встреч.",
+    "description": "Название зоны сверено с официальным перечнем города Мюнхена. Существующая метка приблизительная и не задаёт границы зоны: используйте муниципальную карту и указатели. FKK — отдых без одежды.",
     "tags": [
       "FKK",
       "Природа"
@@ -161,15 +185,21 @@
     "region": "Bayern",
     "kind": "place",
     "verified": true,
-    "checked_at": "2026-12-06",
+    "checked_at": "2026-12-27",
     "precision": "approximate",
     "short_description": "Место отдыха без одежды · München. Границы FKK-зоны и доступ проверяйте по указателям; метка не обозначает место сексуальных встреч.",
     "sources": [
       {
         "name": "Первичный источник",
         "url": "https://stadt.muenchen.de/infos/fkk.html"
+      },
+      {
+        "name": "Stadt München — FKK",
+        "url": "https://stadt.muenchen.de/infos/fkk.html"
       }
-    ]
+    ],
+    "source_name": "Stadt München — FKK",
+    "aliases": []
   },
   {
     "id": "bruder",
@@ -180,7 +210,7 @@
     "lat": 48.1133,
     "lng": 11.5626,
     "source_url": "https://stadt.muenchen.de/infos/fkk.html",
-    "description": "Выделенная зона отдыха без одежды из списка города Мюнхена. Метка приблизительная: границы зоны проверяйте по официальной карте и указателям. Не обозначает место сексуальных встреч.",
+    "description": "Название зоны сверено с официальным перечнем города Мюнхена. Существующая метка приблизительная и не задаёт границы зоны: используйте муниципальную карту и указатели. FKK — отдых без одежды.",
     "tags": [
       "FKK",
       "Природа"
@@ -188,15 +218,21 @@
     "region": "Bayern",
     "kind": "place",
     "verified": true,
-    "checked_at": "2026-12-06",
+    "checked_at": "2026-12-27",
     "precision": "approximate",
     "short_description": "Место отдыха без одежды · München. Границы FKK-зоны и доступ проверяйте по указателям; метка не обозначает место сексуальных встреч.",
     "sources": [
       {
         "name": "Первичный источник",
         "url": "https://stadt.muenchen.de/infos/fkk.html"
+      },
+      {
+        "name": "Stadt München — FKK",
+        "url": "https://stadt.muenchen.de/infos/fkk.html"
       }
-    ]
+    ],
+    "source_name": "Stadt München — FKK",
+    "aliases": []
   },
   {
     "id": "feldmoching",
@@ -207,7 +243,7 @@
     "lat": 48.2137,
     "lng": 11.5215,
     "source_url": "https://stadt.muenchen.de/infos/fkk.html",
-    "description": "Выделенная зона отдыха без одежды из списка города Мюнхена. Метка приблизительная: границы зоны проверяйте по официальной карте и указателям. Не обозначает место сексуальных встреч.",
+    "description": "Название зоны сверено с официальным перечнем города Мюнхена. Существующая метка приблизительная и не задаёт границы зоны: используйте муниципальную карту и указатели. FKK — отдых без одежды.",
     "tags": [
       "FKK",
       "Природа"
@@ -215,15 +251,21 @@
     "region": "Bayern",
     "kind": "place",
     "verified": true,
-    "checked_at": "2026-12-06",
+    "checked_at": "2026-12-27",
     "precision": "approximate",
     "short_description": "Место отдыха без одежды · München. Границы FKK-зоны и доступ проверяйте по указателям; метка не обозначает место сексуальных встреч.",
     "sources": [
       {
         "name": "Первичный источник",
         "url": "https://stadt.muenchen.de/infos/fkk.html"
+      },
+      {
+        "name": "Stadt München — FKK",
+        "url": "https://stadt.muenchen.de/infos/fkk.html"
       }
-    ]
+    ],
+    "source_name": "Stadt München — FKK",
+    "aliases": []
   },
   {
     "id": "volksdorf",
@@ -35067,5 +35109,275 @@
       }
     ],
     "short_description": "Точка из публичного outdoor / cruising-справочника · Schwentinental. Актуальность и доступ требуют проверки."
+  },
+  {
+    "id": "ext-241f6270007b192bb9",
+    "name": "International Bi+ Meet Up | January 2027",
+    "kind": "event",
+    "category": "community",
+    "city": "Berlin",
+    "address": "Adolfstrasse 17, 13347",
+    "lat": 52.5479035,
+    "lng": 13.3668577,
+    "source_url": "https://biberlin.de/event/international-bi-meet-up-january-2027/",
+    "source_name": "BiBerlin — общественные встречи",
+    "description": "Общественная встреча BiBerlin: общение и обмен опытом в би+ сообществе. Дата и публичный адрес взяты из официального календаря; регистрация и условия — у организатора.",
+    "tags": [
+      "Би+",
+      "Социальные встречи"
+    ],
+    "precision": "approximate",
+    "verified": false,
+    "checked_at": "2026-12-27",
+    "start_date": "2027-01-06",
+    "end_date": "2027-01-06",
+    "time": "19:30",
+    "sources": [
+      {
+        "name": "BiBerlin — общественные встречи",
+        "url": "https://biberlin.de/event/international-bi-meet-up-january-2027/"
+      }
+    ],
+    "short_description": "Общественная би+ встреча · Berlin. 06.01.2027. Общение и обмен опытом; условия участия — у организатора."
+  },
+  {
+    "id": "ext-dba7e2175d4ae24282",
+    "name": "Bi+Kaffeeklatsch im Das Hoven | Januar 2027",
+    "kind": "event",
+    "category": "community",
+    "city": "Berlin",
+    "address": "Pflügerstraße 19, 12047",
+    "lat": 52.4905761,
+    "lng": 13.4315445,
+    "source_url": "https://biberlin.de/event/bikaffeeklatsch-im-das-hoven-januar-2027/",
+    "source_name": "BiBerlin — общественные встречи",
+    "description": "Общественная встреча BiBerlin: общение и обмен опытом в би+ сообществе. Дата и публичный адрес взяты из официального календаря; регистрация и условия — у организатора.",
+    "tags": [
+      "Би+",
+      "Социальные встречи"
+    ],
+    "precision": "approximate",
+    "verified": false,
+    "checked_at": "2026-12-27",
+    "start_date": "2027-01-10",
+    "end_date": "2027-01-10",
+    "time": "15:30",
+    "sources": [
+      {
+        "name": "BiBerlin — общественные встречи",
+        "url": "https://biberlin.de/event/bikaffeeklatsch-im-das-hoven-januar-2027/"
+      }
+    ],
+    "short_description": "Общественная би+ встреча · Berlin. 10.01.2027. Общение и обмен опытом; условия участия — у организатора."
+  },
+  {
+    "id": "ext-006be088b53b8a355f",
+    "name": "Bi+Sprachtreffen (Sprachcafé deutsch)",
+    "kind": "event",
+    "category": "community",
+    "city": "Berlin",
+    "address": "Chodowieckistraße 41, 10405",
+    "lat": 52.5357997,
+    "lng": 13.431208,
+    "source_url": "https://biberlin.de/event/bi-sprachtreffen-sprachcafe-deutsch/",
+    "source_name": "BiBerlin — общественные встречи",
+    "description": "Общественная встреча BiBerlin: общение и обмен опытом в би+ сообществе. Дата и публичный адрес взяты из официального календаря; регистрация и условия — у организатора.",
+    "tags": [
+      "Би+",
+      "Социальные встречи"
+    ],
+    "precision": "approximate",
+    "verified": false,
+    "checked_at": "2026-12-27",
+    "start_date": "2027-01-13",
+    "end_date": "2027-01-13",
+    "time": "19:00",
+    "sources": [
+      {
+        "name": "BiBerlin — общественные встречи",
+        "url": "https://biberlin.de/event/bi-sprachtreffen-sprachcafe-deutsch/"
+      }
+    ],
+    "short_description": "Общественная би+ встреча · Berlin. 13.01.2027. Общение и обмен опытом; условия участия — у организатора."
+  },
+  {
+    "id": "ext-5635a54298c25457ef",
+    "name": "International Bi+ Meet Up | April 2027",
+    "kind": "event",
+    "category": "community",
+    "city": "Berlin",
+    "address": "Adolfstrasse 17, 13347",
+    "lat": 52.5479035,
+    "lng": 13.3668577,
+    "source_url": "https://biberlin.de/event/international-bi-meet-up-april-2027/",
+    "source_name": "BiBerlin — общественные встречи",
+    "description": "Общественная встреча BiBerlin: общение и обмен опытом в би+ сообществе. Дата и публичный адрес взяты из официального календаря; регистрация и условия — у организатора.",
+    "tags": [
+      "Би+",
+      "Социальные встречи"
+    ],
+    "precision": "approximate",
+    "verified": false,
+    "checked_at": "2026-12-27",
+    "start_date": "2027-04-07",
+    "end_date": "2027-04-07",
+    "time": "19:30",
+    "sources": [
+      {
+        "name": "BiBerlin — общественные встречи",
+        "url": "https://biberlin.de/event/international-bi-meet-up-april-2027/"
+      }
+    ],
+    "short_description": "Общественная би+ встреча · Berlin. 07.04.2027. Общение и обмен опытом; условия участия — у организатора."
+  },
+  {
+    "id": "ext-f199fbe415eb75c47a",
+    "name": "International Bi+ Meet Up | March 2027",
+    "kind": "event",
+    "category": "community",
+    "city": "Berlin",
+    "address": "Adolfstrasse 17, 13347",
+    "lat": 52.5479035,
+    "lng": 13.3668577,
+    "source_url": "https://biberlin.de/event/international-bi-meet-up-march-2027/",
+    "source_name": "BiBerlin — общественные встречи",
+    "description": "Общественная встреча BiBerlin: общение и обмен опытом в би+ сообществе. Дата и публичный адрес взяты из официального календаря; регистрация и условия — у организатора.",
+    "tags": [
+      "Би+",
+      "Социальные встречи"
+    ],
+    "precision": "approximate",
+    "verified": false,
+    "checked_at": "2026-12-27",
+    "start_date": "2027-03-03",
+    "end_date": "2027-03-03",
+    "time": "19:30",
+    "sources": [
+      {
+        "name": "BiBerlin — общественные встречи",
+        "url": "https://biberlin.de/event/international-bi-meet-up-march-2027/"
+      }
+    ],
+    "short_description": "Общественная би+ встреча · Berlin. 03.03.2027. Общение и обмен опытом; условия участия — у организатора."
+  },
+  {
+    "id": "ext-b426fe19ce1591f231",
+    "name": "International Bi+ Meet Up | February 2027",
+    "kind": "event",
+    "category": "community",
+    "city": "Berlin",
+    "address": "Adolfstrasse 17, 13347",
+    "lat": 52.5479035,
+    "lng": 13.3668577,
+    "source_url": "https://biberlin.de/event/international-bi-meet-up-february-2027/",
+    "source_name": "BiBerlin — общественные встречи",
+    "description": "Общественная встреча BiBerlin: общение и обмен опытом в би+ сообществе. Дата и публичный адрес взяты из официального календаря; регистрация и условия — у организатора.",
+    "tags": [
+      "Би+",
+      "Социальные встречи"
+    ],
+    "precision": "approximate",
+    "verified": false,
+    "checked_at": "2026-12-27",
+    "start_date": "2027-02-03",
+    "end_date": "2027-02-03",
+    "time": "19:30",
+    "sources": [
+      {
+        "name": "BiBerlin — общественные встречи",
+        "url": "https://biberlin.de/event/international-bi-meet-up-february-2027/"
+      }
+    ],
+    "short_description": "Общественная би+ встреча · Berlin. 03.02.2027. Общение и обмен опытом; условия участия — у организатора."
+  },
+  {
+    "id": "ext-ec7e5178663cfffb3f",
+    "name": "Bi+Kaffeeklatsch im Das Hoven | April 2027",
+    "kind": "event",
+    "category": "community",
+    "city": "Berlin",
+    "address": "Pflügerstraße 19, 12047",
+    "lat": 52.4905761,
+    "lng": 13.4315445,
+    "source_url": "https://biberlin.de/event/bikaffeeklatsch-im-das-hoven-april-2027/",
+    "source_name": "BiBerlin — общественные встречи",
+    "description": "Общественная встреча BiBerlin: общение и обмен опытом в би+ сообществе. Дата и публичный адрес взяты из официального календаря; регистрация и условия — у организатора.",
+    "tags": [
+      "Би+",
+      "Социальные встречи"
+    ],
+    "precision": "approximate",
+    "verified": false,
+    "checked_at": "2026-12-27",
+    "start_date": "2027-04-11",
+    "end_date": "2027-04-11",
+    "time": "15:30",
+    "sources": [
+      {
+        "name": "BiBerlin — общественные встречи",
+        "url": "https://biberlin.de/event/bikaffeeklatsch-im-das-hoven-april-2027/"
+      }
+    ],
+    "short_description": "Общественная би+ встреча · Berlin. 11.04.2027. Общение и обмен опытом; условия участия — у организатора."
+  },
+  {
+    "id": "ext-da0731200237312a30",
+    "name": "Bi+Kaffeeklatsch im Das Hoven | März 2027",
+    "kind": "event",
+    "category": "community",
+    "city": "Berlin",
+    "address": "Pflügerstraße 19, 12047",
+    "lat": 52.4905761,
+    "lng": 13.4315445,
+    "source_url": "https://biberlin.de/event/bikaffeeklatsch-im-das-hoven-maerz-2027/",
+    "source_name": "BiBerlin — общественные встречи",
+    "description": "Общественная встреча BiBerlin: общение и обмен опытом в би+ сообществе. Дата и публичный адрес взяты из официального календаря; регистрация и условия — у организатора.",
+    "tags": [
+      "Би+",
+      "Социальные встречи"
+    ],
+    "precision": "approximate",
+    "verified": false,
+    "checked_at": "2026-12-27",
+    "start_date": "2027-03-14",
+    "end_date": "2027-03-14",
+    "time": "15:30",
+    "sources": [
+      {
+        "name": "BiBerlin — общественные встречи",
+        "url": "https://biberlin.de/event/bikaffeeklatsch-im-das-hoven-maerz-2027/"
+      }
+    ],
+    "short_description": "Общественная би+ встреча · Berlin. 14.03.2027. Общение и обмен опытом; условия участия — у организатора."
+  },
+  {
+    "id": "ext-ad53ce4aa86c283110",
+    "name": "Bi+Kaffeeklatsch im Das Hoven | Februar 2027",
+    "kind": "event",
+    "category": "community",
+    "city": "Berlin",
+    "address": "Pflügerstraße 19, 12047",
+    "lat": 52.4905761,
+    "lng": 13.4315445,
+    "source_url": "https://biberlin.de/event/bikaffeeklatsch-im-das-hoven-februar-2027/",
+    "source_name": "BiBerlin — общественные встречи",
+    "description": "Общественная встреча BiBerlin: общение и обмен опытом в би+ сообществе. Дата и публичный адрес взяты из официального календаря; регистрация и условия — у организатора.",
+    "tags": [
+      "Би+",
+      "Социальные встречи"
+    ],
+    "precision": "approximate",
+    "verified": false,
+    "checked_at": "2026-12-27",
+    "start_date": "2027-02-14",
+    "end_date": "2027-02-14",
+    "time": "15:30",
+    "sources": [
+      {
+        "name": "BiBerlin — общественные встречи",
+        "url": "https://biberlin.de/event/bikaffeeklatsch-im-das-hoven-februar-2027/"
+      }
+    ],
+    "short_description": "Общественная би+ встреча · Berlin. 14.02.2027. Общение и обмен опытом; условия участия — у организатора."
   }
 ]

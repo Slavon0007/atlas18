@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T14:14:31.212778+00:00",
+  "checked_at": "2026-12-27T14:31:30.947592+00:00",
   "sources": [
     {
       "name": "JOYclub — клубы",
@@ -465,17 +465,21 @@
     {
       "name": "Stadt München — FKK",
       "url": "https://stadt.muenchen.de/infos/fkk.html",
-      "enabled": false,
-      "adapter": null,
-      "checked_at": "2026-12-27T14:07:11.951248+00:00",
-      "limit": 12,
-      "status": "error",
-      "records": 0,
-      "message": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:997)>",
+      "enabled": true,
+      "adapter": "community",
+      "checked_at": "2026-12-27T14:31:30.409217+00:00",
+      "limit": 30,
+      "status": "ok",
+      "records": 7,
       "errors": [],
-      "requests": 0,
+      "limited": false,
+      "requests": 1,
       "cache_hits": 0,
-      "duration_seconds": 0.12,
+      "duration_seconds": 0.53,
+      "metrics": {
+        "limited": false,
+        "skipped": 0
+      },
       "fresh": true
     },
     {
@@ -513,6 +517,27 @@
         "visited": 31,
         "skipped": 5,
         "limited": false
+      },
+      "fresh": true
+    },
+    {
+      "name": "BiBerlin — общественные встречи",
+      "url": "https://biberlin.de/events/",
+      "enabled": true,
+      "adapter": "community",
+      "checked_at": "2026-12-27T14:31:30.947592+00:00",
+      "limit": 30,
+      "status": "ok",
+      "records": 9,
+      "errors": [],
+      "limited": false,
+      "requests": 23,
+      "cache_hits": 6,
+      "duration_seconds": 44.92,
+      "metrics": {
+        "limited": false,
+        "visited": 19,
+        "excluded": 10
       },
       "fresh": true
     }

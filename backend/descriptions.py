@@ -7,6 +7,7 @@ def short_description(place):
  location=' · '+city if city else ''
  if place.get('kind')=='event':
   date=place.get('start_date','');parts=date.split('-');date='.'.join(reversed(parts)) if len(parts)==3 else date
+  if category=='community':return ('Общественная би+ встреча'+location+('. '+date if date else '')+'. Общение и обмен опытом; условия участия — у организатора.')[:220]
   return ('Тематическое мероприятие'+location+('. '+date if date else '')+'. Программа и правила входа — у организатора.')[:220]
  if category=='fkk':
   if re.search(r'bad|бассейн',name,re.I):return 'Место FKK-отдыха'+location+'. Сезон работы и границы зоны без одежды уточняйте перед посещением.'

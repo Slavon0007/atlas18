@@ -24,6 +24,9 @@ def collection_status(rows,errors,metrics):
 
 def collect(source,client,limit):
  adapter=source.get('adapter')
+ if adapter=='community':
+  from backend.community import collect as collect_community
+  return collect_community(client,source,limit)
  if adapter=='extras':
   from backend.extras import ADAPTERS
   return ADAPTERS[source['name']](client,limit)

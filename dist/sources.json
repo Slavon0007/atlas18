@@ -257,11 +257,126 @@
   {
     "name": "Stadt München — FKK",
     "url": "https://stadt.muenchen.de/infos/fkk.html",
-    "note": "Официальный список FKK. Семь зон добавлены вручную по источнику.",
-    "status": "Места добавлены вручную",
-    "adapter": null,
+    "note": "Автоматическая сверка семи известных FKK-зон с муниципальным перечнем. Метки приблизительные; границы — на официальной карте.",
+    "status": "Импортировано: 7",
+    "adapter": "community",
     "category": "fkk",
-    "enabled": false
+    "enabled": true,
+    "zone_seeds": [
+      {
+        "id": "flaucher",
+        "name": "Flauchersteg — FKK",
+        "category": "fkk",
+        "city": "München",
+        "address": "Косa к востоку от Flauchersteg",
+        "lat": 48.1011,
+        "lng": 11.5488,
+        "tags": [
+          "FKK",
+          "Природа"
+        ],
+        "region": "Bayern",
+        "kind": "place",
+        "precision": "approximate"
+      },
+      {
+        "id": "schonfeld",
+        "name": "Schönfeldwiese — FKK",
+        "category": "fkk",
+        "city": "München",
+        "address": "Englischer Garten, Schönfeldwiese",
+        "lat": 48.1456,
+        "lng": 11.5867,
+        "tags": [
+          "FKK",
+          "Природа"
+        ],
+        "region": "Bayern",
+        "kind": "place",
+        "precision": "approximate"
+      },
+      {
+        "id": "schwabing",
+        "name": "Schwabinger Bucht — FKK",
+        "category": "fkk",
+        "city": "München",
+        "address": "Englischer Garten, Schwabinger Bucht",
+        "lat": 48.1815,
+        "lng": 11.6088,
+        "tags": [
+          "FKK",
+          "Природа"
+        ],
+        "region": "Bayern",
+        "kind": "place",
+        "precision": "approximate"
+      },
+      {
+        "id": "isarinsel",
+        "name": "Isarinsel Oberföhring — FKK",
+        "category": "fkk",
+        "city": "München",
+        "address": "Isarinsel Oberföhring",
+        "lat": 48.191,
+        "lng": 11.633,
+        "tags": [
+          "FKK",
+          "Природа"
+        ],
+        "region": "Bayern",
+        "kind": "place",
+        "precision": "approximate"
+      },
+      {
+        "id": "maria",
+        "name": "Maria Einsiedel — FKK",
+        "category": "fkk",
+        "city": "München",
+        "address": "Isarufer, südlich der Marienklause",
+        "lat": 48.0835,
+        "lng": 11.5461,
+        "tags": [
+          "FKK",
+          "Природа"
+        ],
+        "region": "Bayern",
+        "kind": "place",
+        "precision": "approximate"
+      },
+      {
+        "id": "bruder",
+        "name": "Brudermühlbrücke — FKK",
+        "category": "fkk",
+        "city": "München",
+        "address": "Isar-Ostufer, Brudermühlbrücke",
+        "lat": 48.1133,
+        "lng": 11.5626,
+        "tags": [
+          "FKK",
+          "Природа"
+        ],
+        "region": "Bayern",
+        "kind": "place",
+        "precision": "approximate"
+      },
+      {
+        "id": "feldmoching",
+        "name": "Feldmochinger See — FKK",
+        "category": "fkk",
+        "city": "München",
+        "address": "FKK-Bereich am Feldmochinger See",
+        "lat": 48.2137,
+        "lng": 11.5215,
+        "tags": [
+          "FKK",
+          "Природа"
+        ],
+        "region": "Bayern",
+        "kind": "place",
+        "precision": "approximate"
+      }
+    ],
+    "last_import": "2026-12-27"
   },
   {
     "name": "Gay-Location",
@@ -281,6 +396,16 @@
     "adapter": "additional",
     "enabled": true,
     "status": "Импортировано: 26",
+    "last_import": "2026-12-27"
+  },
+  {
+    "name": "BiBerlin — общественные встречи",
+    "url": "https://biberlin.de/events/",
+    "category": "community",
+    "adapter": "community",
+    "enabled": true,
+    "note": "Официальный календарь общественных би+ встреч. Только датированные очные встречи с публичным адресом; без контактов участников.",
+    "status": "Импортировано: 9",
     "last_import": "2026-12-27"
   }
 ]
