@@ -6,7 +6,7 @@ from backend.collector import deduplicate,parse_jsonld
 
 def crawl_jsonld(client,base,detail_pattern,listing_pattern,source_name,category,limit):
  pending=[base];seen=set();details=[];rows=[]
- while pending and len(details)<limit and len(seen)<32:
+ while pending and len(details)<limit and len(seen)<60:
   url=pending.pop(0)
   if url in seen:continue
   seen.add(url)
@@ -35,7 +35,7 @@ def sexspielzeug(client,limit):
 def gayde(client,limit):
  from backend.additional import parse_poppen,cache_safe_poppen
  base='https://www.gay.de/locations/public-sex';pending=[base];seen=set();rows=[]
- while pending and len(rows)<limit and len(seen)<12:
+ while pending and len(rows)<limit and len(seen)<30:
   url=pending.pop(0)
   if url in seen:continue
   seen.add(url)

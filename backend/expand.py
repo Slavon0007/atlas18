@@ -70,7 +70,7 @@ def record(name,city,address,lat,lng,category,url,source,description,**extra):
 def swingerclubs(client,limit):
  source={'name':'Swingerclubs','url':'https://www.swingerclubs.de/place/category/swingerclubs/','category':'club'}
  pending=[source['url']];seen=set();details=[];rows=[]
- while pending and len(details)<limit and len(seen)<20:
+ while pending and len(details)<limit and len(seen)<40:
   u=pending.pop(0)
   if u in seen:continue
   seen.add(u)
@@ -97,7 +97,7 @@ def swingerclubs(client,limit):
 def fkk(client,limit):
  source='FKK-Karte';base='https://www.fkk-karte.de/badeseen/_uebersicht.php'
  pending=[base];seen=set();details={};rows=[]
- while pending and len(details)<limit and len(seen)<12:
+ while pending and len(details)<limit and len(seen)<30:
   url=pending.pop(0)
   if url in seen:continue
   seen.add(url)
@@ -144,7 +144,7 @@ def parse_gayszene(html,url):
 def gayszene(client,limit):
  home='https://gay-szene.net/';html=client.get(home)
  # The site itself advertises these major city links. Restrict to Germany.
- city_urls=list(dict.fromkeys(u for u in links(html,home) if re.fullmatch(r'https://gay-szene\.net/gay-szene-in-[^/]+/\d+/stadt.html',u)))[:10]
+ city_urls=list(dict.fromkeys(u for u in links(html,home) if re.fullmatch(r'https://gay-szene\.net/gay-szene-in-[^/]+/\d+/stadt.html',u)))[:25]
  details=[];rows=[]
  for city_url in city_urls:
   try:
@@ -190,12 +190,12 @@ def bine(client,limit):
 
 ADAPTERS={'Swingerclubs':swingerclubs,'FKK-Karte':fkk,'Gay-Szene':gayszene,'BiNe':bine}
 def main():
- p=argparse.ArgumentParser();p.add_argument('--source',choices=list(ADAPTERS));p.add_argument('--limit',type=int,default=80);args=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--source',choices=list(ADAPTERS));p.add_argument('--limit',type=int,default=150);args=p.parse_args()
  client=PublicClient();candidates=[];report=[]
  for name,adapter in ADAPTERS.items():
   if args.source and args.source!=name:continue
   try:
-   rows=adapter(client,max(1,min(250,args.limit)));candidates.extend(rows);report.append({'source':name,'count':len(rows),'status':'ok' if rows else 'no_records'})
+   rows=adapter(client,max(1,min(400,args.limit)));candidates.extend(rows);report.append({'source':name,'count':len(rows),'status':'ok' if rows else 'no_records'})
   except Exception as e:report.append({'source':name,'status':'error','error':str(e)[:200]})
   print(json.dumps(report[-1],ensure_ascii=False),flush=True)
  candidates=deduplicate(candidates);run=dt.datetime.now().strftime('%Y%m%d-%H%M%S')+'-expanded';out=ROOT/'data/review';out.mkdir(parents=True,exist_ok=True)

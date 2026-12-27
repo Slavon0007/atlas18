@@ -80,7 +80,8 @@ def poppen(client,limit):
  rows=[];category_reports=[]
  for kind,(category,path) in POPPEN_CATEGORIES.items():
   base='https://www.poppen.de'+path;pending=[base];seen=set();found=[];meta=None
-  while pending and len(found)<limit and len(seen)<10:
+  max_pages=max(15,min(80,(limit//20)+10))
+  while pending and len(found)<limit and len(seen)<max_pages:
    url=pending.pop(0)
    if url in seen:continue
    seen.add(url)
@@ -92,8 +93,9 @@ def poppen(client,limit):
      if re.fullmatch(re.escape(base)+r'\?page=\d+',link) and link not in seen and link not in pending:pending.append(link)
     cache_safe_poppen(client,url,html)
    except Exception as e:client.errors.append({'source':'Poppen.de','url':url,'error':str(e)[:160]})
-  category_reports.append({'category':kind,'pages':len(seen),'records':len(deduplicate(found[:limit])),'source_total':(meta or {}).get('total'),'has_more':bool(meta and (meta.get('page',1)*meta.get('limit',24)<meta.get('total',0)))})
-  rows.extend(found[:limit]);print(json.dumps({'progress':'Poppen.de','category':kind,'pages':len(seen),'records':min(len(found),limit)},ensure_ascii=False),flush=True)
+  unique=deduplicate(found[:limit])
+  category_reports.append({'category':kind,'pages':len(seen),'records':len(unique),'source_total':(meta or {}).get('total'),'has_more':bool(meta and (meta.get('page',1)*meta.get('limit',24)<meta.get('total',0)))})
+  rows.extend(unique);print(json.dumps({'progress':'Poppen.de','category':kind,'pages':len(seen),'records':len(unique)},ensure_ascii=False),flush=True)
  client.metrics.update(categories=category_reports,limited=any(c['has_more'] for c in category_reports))
  return rows
 
@@ -162,7 +164,7 @@ def parse_adult_lifestyle(html,source):
 
 def adult_lifestyle(client,limit):
  base='https://www.adult-lifestyle.de/al/kategorie/erotik-clubs-und-co/';pending=[base];seen=set();details=[];rows=[]
- while pending and len(details)<limit and len(seen)<8:
+ while pending and len(details)<limit and len(seen)<25:
   u=pending.pop(0)
   if u in seen:continue
   seen.add(u)
@@ -184,11 +186,12 @@ def adult_lifestyle(client,limit):
 
 ADAPTERS={'Poppen.de':poppen,'Swing.directory':swing_directory,'Gay-Location':gay_location,'Adult Lifestyle':adult_lifestyle}
 def main():
- p=argparse.ArgumentParser();p.add_argument('--source',choices=list(ADAPTERS));p.add_argument('--limit',type=int,default=120);args=p.parse_args();client=PublicClient();rows=[];report=[]
+ p=argparse.ArgumentParser();p.add_argument('--source',choices=list(ADAPTERS));p.add_argument('--limit',type=int,default=200);args=p.parse_args();client=PublicClient();rows=[];report=[]
+ effective_limit=max(1,min(600,args.limit))
  for name,adapter in ADAPTERS.items():
   if args.source and args.source!=name:continue
   try:
-   found=adapter(client,max(1,min(250,args.limit)));rows.extend(found);report.append({'source':name,'records':len(found),'status':'ok' if found else 'no_records'})
+   found=adapter(client,effective_limit);rows.extend(found);report.append({'source':name,'records':len(found),'status':'ok' if found else 'no_records'})
   except Exception as e:report.append({'source':name,'status':'error','error':str(e)[:160]})
   print(json.dumps(report[-1],ensure_ascii=False),flush=True)
  rows=deduplicate(rows);run=dt.datetime.now().strftime('%Y%m%d-%H%M%S')+'-additional';out=ROOT/'data/review';out.mkdir(parents=True,exist_ok=True)
