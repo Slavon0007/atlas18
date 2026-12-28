@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T14:43:51.989347+00:00",
+  "checked_at": "2026-12-28T13:18:29.569094+00:00",
   "sources": [
     {
       "name": "JOYclub — клубы",
@@ -266,7 +266,7 @@
       "url": "https://www.bine.net/bi-gruppen/",
       "enabled": true,
       "adapter": "expanded",
-      "checked_at": "2026-12-27T14:42:08.388087+00:00",
+      "checked_at": "2026-12-28T13:16:37.174467+00:00",
       "limit": 60,
       "status": "ok",
       "records": 10,
@@ -274,7 +274,7 @@
       "limited": false,
       "requests": 11,
       "cache_hits": 0,
-      "duration_seconds": 15.62,
+      "duration_seconds": 17.46,
       "metrics": {},
       "fresh": true
     },
@@ -384,7 +384,7 @@
       "url": "https://www.fkk-karte.de/badeseen/_uebersicht.php",
       "enabled": true,
       "adapter": "expanded",
-      "checked_at": "2026-12-27T14:42:24.005226+00:00",
+      "checked_at": "2026-12-28T13:16:54.638335+00:00",
       "limit": 60,
       "status": "ok",
       "records": 49,
@@ -392,7 +392,7 @@
       "limited": false,
       "requests": 112,
       "cache_hits": 0,
-      "duration_seconds": 85.38,
+      "duration_seconds": 89.56,
       "metrics": {},
       "fresh": true
     },
@@ -469,7 +469,7 @@
       "url": "https://stadt.muenchen.de/infos/fkk.html",
       "enabled": true,
       "adapter": "community",
-      "checked_at": "2026-12-27T14:43:49.381247+00:00",
+      "checked_at": "2026-12-28T13:18:24.202806+00:00",
       "limit": 60,
       "status": "ok",
       "records": 7,
@@ -477,7 +477,7 @@
       "limited": false,
       "requests": 1,
       "cache_hits": 0,
-      "duration_seconds": 2.61,
+      "duration_seconds": 5.37,
       "metrics": {
         "limited": false,
         "skipped": 0
@@ -527,7 +527,7 @@
       "url": "https://biberlin.de/events/",
       "enabled": true,
       "adapter": "community",
-      "checked_at": "2026-12-27T14:43:51.989347+00:00",
+      "checked_at": "2026-12-28T13:18:29.569094+00:00",
       "limit": 60,
       "status": "ok",
       "records": 9,
@@ -535,7 +535,7 @@
       "limited": false,
       "requests": 23,
       "cache_hits": 6,
-      "duration_seconds": 57.72,
+      "duration_seconds": 67.2,
       "metrics": {
         "limited": false,
         "visited": 19,
